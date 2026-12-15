@@ -81,3 +81,5 @@ The project uses Unity's Input handling settings; if you see an error about the 
 Made by **Jason**.
  
 ## License
+
+ This project is licensed under [MIT License](LICENSE).

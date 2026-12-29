@@ -8,6 +8,7 @@ public class Movement : MonoBehaviour
     private Animator myAnimator;
     private SpriteRenderer mySR;
     private Rigidbody2D rb;
+    private PlayerSounds sounds;
 
     //Jump settings
     private float jumpForce = 6f;
@@ -16,6 +17,7 @@ public class Movement : MonoBehaviour
     private float h;
     private bool canJump;
     private int jumpCount;
+    private ContactFilter2D groundFilter;
 
     //Dash settings
     [Header("Dash")]
@@ -37,9 +39,12 @@ public class Movement : MonoBehaviour
         myAnimator = GetComponent<Animator>();
         mySR = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
+        sounds = GetComponent<PlayerSounds>();
         rb.freezeRotation = true;
         defaultGravity = rb.gravityScale;
         jumpCount = 2;
+        groundFilter.useTriggers = false;
+        groundFilter.SetNormalAngle(45f, 135f); //only surfaces under the feet
         PlayAnim("Idle");
     }
 
@@ -48,7 +53,7 @@ public class Movement : MonoBehaviour
         //Don't react to input while the settings popup has the game paused
         if (Time.timeScale == 0f)
         {
-                        return;
+            return;
         }
 
         h = Input.GetAxis("Horizontal");
@@ -60,30 +65,22 @@ public class Movement : MonoBehaviour
             dashTimeLeft = dashDuration;
             nextDashTime = Time.time + dashCooldown;
             rb.gravityScale = 0f; // no dropping mid-dash
+            if (sounds != null) sounds.PlayDash();
         }
 
-        if (jumpCount > 0)
+        //Refill both jumps on landing. Not while dashing, or while still moving upward
+        if (!isDashing && rb.IsTouching(groundFilter) && rb.linearVelocity.y <= 0.01f)
         {
-            canJump = true;
-        }
-
-        //Skip the "landed" check while dashing, or a mid-air dash (vertical speed 0) would refill your jumps
-        else if (!isDashing && Mathf.Abs(rb.linearVelocity.y) < 0.01f)
-        {
-            canJump = true;
             jumpCount = 2;
         }
-
-        else
-        {
-            canJump = false;
-        }
+        canJump = jumpCount > 0;
 
         //Tap jump
         if (Input.GetKeyDown(KeyCode.W) && canJump && !isDashing)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             jumpCount--;
+            if (sounds != null) sounds.PlayJump();
         }
 
         //Hold Jump
@@ -102,14 +99,14 @@ public class Movement : MonoBehaviour
         else if (Input.GetKey(KeyCode.A))
         {
             //reuse the right-facing animation, mirrored
-            mySR.flipX = true;           
+            mySR.flipX = true;
         }
 
         //Pick an animation
         if (isDashing)
         {
             //swap for a "Dash" state if you make one
-            PlayAnim("Moving Right");    
+            PlayAnim("Moving Right");
         }
 
         else if (inAir)
@@ -172,7 +169,7 @@ public class Movement : MonoBehaviour
             }
 
             //skip normal movement during the dash
-            return; 
+            return;
         }
 
         //Speed comes from the settings menu slider

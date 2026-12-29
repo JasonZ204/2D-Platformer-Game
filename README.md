@@ -82,4 +82,6 @@ Made by **Jason**.
  
 ## License
 
- This project is licensed under [MIT License](LICENSE).
+© 2026 Jason. All rights reserved. No permission is granted to copy, modify, or distribute this project's original code or content without written permission from the author.
+
+Third-party assets, including the Blackspire tileset, remain under their own license terms.

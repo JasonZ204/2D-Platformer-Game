@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "canvas",
+      "displayName": "Canvas",
+      "description": "A themed interactive canvas with a counter and session status",
+      "actions": [
+        {
+          "name": "increment",
+          "description": "Increment the canvas counter",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "reset",
+          "description": "Reset the canvas counter"
+        }
+      ]
+    }
+  ]
+}

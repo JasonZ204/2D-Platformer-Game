@@ -1,7 +1,7 @@
 # Dashbound
  
 **Dashbound** is a 2D pixel-art platformer built in **Unity** with **C#**. Run, crouch, double jump, and dash across a tilemap level while a HUD tracks your health, stamina, and XP.
-
+ 
 ## Features
  
 - **Player movement**: WASD controls with Idle, Moving, Jump, and Crouch animation states
@@ -21,6 +21,13 @@
   - Volume slider (decibel scale so each step feels even)
   - Mute toggle
 - **Pixel Perfect Camera** for crisp sprites
+- **Win condition**: land on the goal platform to open a win screen with Play Again and Quit buttons
+- **Sound effects**:
+  - Running (loops while moving on the ground)
+  - Dashing
+  - Landing (gets louder the farther you fall)
+  - Winning
+  - A separate volume slider for each sound in the Inspector
  
 ## Controls
  
@@ -34,7 +41,7 @@
 ## Getting Started
  
 ### Requirements
-
+ 
 - [Unity Hub](https://unity.com/download)
 - Unity **6000.6.4f1** (install this exact version through Unity Hub)
  
@@ -56,8 +63,11 @@ Assets/
 ├── Scripts/
 │   ├── Movement.cs        # Player movement, jumping, crouching, dash
 │   ├── CameraFollow.cs    # Camera follow with map bounds
+│   ├── WinZone.cs         # Goal platform and win screen buttons
+│   ├── PlayerSounds.cs    # Sound effects
 │   └── HUDController.cs   # HP / stamina / XP bars, settings pop-up
 ├── Animations/      # Animator controller and clips
+├── Audio/           # Sound effect clips
 └── Tilemaps/        # Ground tilemap and tile palettes
 ```
  
@@ -66,11 +76,14 @@ Assets/
 - **`Movement`**: handles input, movement, jump logic, crouching, dashing, and Animator state changes. Has a reference to the HUD so dashing can spend stamina.
 - **`CameraFollow`**: keeps the camera on the player while staying inside the map bounds.
 - **`HUDController`**: updates the HP, stamina, and XP bars, handles the settings pop-up, and applies the speed, volume, and mute settings.
+- **`WinZone`**: detects the player landing on the goal platform, stops player control, shows the win screen, and handles its buttons.
+- **`PlayerSounds`**: plays the running, dashing, landing, and winning sounds and scales the landing volume by fall distance.
  
 ## Assets & Credits
  
 - Tileset: Free *Medieval* pixel art asset pack (Blackspire, https://assetstore.unity.com/packages/2d/environments/medieval-pixel-art-asset-free-130131)
 - Built with [Unity](https://unity.com/)
+- Sound effects: Pixabay
  
 ## Notes
  
@@ -81,5 +94,7 @@ The project uses Unity's Input handling settings; if you see an error about the 
 Made by **Jason**.
  
 ## License
-
- This project is licensed under [MIT License](LICENSE).
+ 
+© 2026 Jason. All rights reserved. No permission is granted to copy, modify, or distribute this project's original code or content without written permission from the author.
+ 
+Third-party assets, including the Blackspire tileset, remain under their own license terms.
